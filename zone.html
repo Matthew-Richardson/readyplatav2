@@ -5,7 +5,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Evac Zone Editor</title>
 <link rel="icon" type="image/x-icon" href="favicon.ico?v=20261111-county74" />
 
@@ -246,6 +246,68 @@
     #panel>.body{gap:4px}.fhint{font-size:10px}.actions .btn{min-height:29px;padding:4px}
     .flow:not(.collapsed){top:40px}
   }
+  /* Phone and small touch-screen workspace: map first, controls in a collapsible sheet. */
+  .mobile-sheet-bar, #mobileFinishBtn { display:none; }
+  @media (max-width:720px), (max-width:940px) and (max-height:540px) and (pointer:coarse) {
+    #app{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;padding-top:env(safe-area-inset-top,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+    #app:has(#editor.show){grid-template-rows:minmax(0,1fr) auto}
+    #viewDiv{grid-row:1;grid-column:1}
+    #panel,#panel:has(#editor.show){grid-row:2;grid-column:1;max-height:44dvh;border-top:2px solid var(--accent);border-right:0;border-bottom:0;padding-bottom:env(safe-area-inset-bottom,0px)}
+    #panel.mobile-expanded{height: min(62dvh,580px);max-height:62dvh}
+    #panel>.head,#panel>.status{display:none}
+    .mobile-sheet-bar{display:flex;align-items:center;gap:8px;padding:6px 10px;flex:none;background:var(--panel);border-bottom:1px solid var(--line)}
+    .mobile-sheet-title{flex:1;min-width:0;font-size:13px;font-weight:700;line-height:1.2}
+    .mobile-sheet-title small{display:block;color:var(--ink-dim);font-size:10px;font-weight:500;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    #mobileSheetToggle{flex:none;min-height:44px;padding:8px 11px;font-size:12px;white-space:nowrap}
+    #panel>.body{display:block;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:6px 10px 8px}
+    #panel>.body>*{margin-bottom:7px}
+    #panel>.body>p.hint{font-size:12px;line-height:1.35;margin:4px 0 6px}
+    .section-label{font-size:11px}
+    .tool,.btn,.icon-btn,.status-opt,.flow-toggle,.flow a.flink{min-height:44px}
+    .tool{font-size:13px;padding:8px 10px}
+    .btn{font-size:12px;padding:8px 6px}
+    .field label{font-size:11px}
+    input:not([type="checkbox"]):not([type="hidden"]),select,textarea{min-height:44px;font-size:16px;max-width:100%}
+    #trimOverlaps{width:20px!important;height:20px;min-height:20px;flex:none}
+    .radius-row input,.radius-row select{width:100%;min-width:0}
+    .radius-row{grid-template-columns:1fr 1fr}
+    .radius-row.show{display:grid}
+    .fhint{font-size:11px;line-height:1.35}
+    #editor.show{display:block;overflow:visible;min-height:0}
+    #editorTitle{font-size:12px;margin-bottom:6px}
+    #fields{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;overflow:visible;padding:1px}
+    #fields>.field,#fields>.fhint{grid-column:1 / -1}
+    .status-opts{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+    .status-opt{font-size:12px;min-height:48px;line-height:1.15;flex-direction:row;flex-wrap:wrap;padding:6px}
+    .incident-row .icon-btn{width:44px}
+    .actions{position:sticky;bottom:0;background:var(--panel);border-top:1px solid var(--line);padding:7px 0 0;margin-top:8px;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;z-index:2}
+    .actions .btn{min-height:44px;margin:0}
+    #saveBtn{grid-column:span 2}
+    #mobileFinishBtn:not([hidden]){display:block}
+    #panel:has(#editor.show) #layerPickWrap,#panel:has(#editor.show) #zoneFilterField,
+    #panel:has(#editor.show) .add-zone-label,#panel:has(#editor.show) .tools,
+    #panel:has(#editor.show) .flow{display:none}
+    #panel:not(.mobile-expanded) #layerPickWrap,#panel:not(.mobile-expanded) #zoneFilterField,
+    #panel:not(.mobile-expanded) .add-zone-label,#panel:not(.mobile-expanded) .trim-overlaps,
+    #panel:not(.mobile-expanded) .flow,#panel:not(.mobile-expanded) #fields,
+    #panel:not(.mobile-expanded) #mergeSelection,#panel:not(.mobile-expanded) #editorTitle{display:none!important}
+    #panel:not(.mobile-expanded) #hint{max-height:4.1em;overflow:auto}
+    #panel:not(.mobile-expanded) .actions{position:static;grid-template-columns:repeat(4,minmax(0,1fr));border-top:0;margin-top:0;padding-top:0}
+    #panel:not(.mobile-expanded) .actions>.btn:not(#mobileFinishBtn):not(#undoBtn):not(#redoBtn):not(#cancelBtn){display:none!important}
+    #panel:not(.mobile-expanded) #editor{margin-bottom:0}
+    .flow:not(.collapsed){position:static;inset:auto;overflow:visible}
+    .flow:not(.collapsed) .flow-toggle{position:static}
+    #toast{top:max(10px,env(safe-area-inset-top,0px));bottom:auto;width:max-content;max-width:calc(100% - 24px);pointer-events:none;transform:translateX(-50%) translateY(-12px)}
+    #toast.show{transform:translateX(-50%) translateY(0)}
+    #viewDiv .esri-search{width:min(45vw,220px)}
+    .card{max-width:100%;padding:20px}
+    .card p{margin-left:auto;margin-right:auto}
+    @media (min-width:721px) and (max-height:540px) {
+      #app,#app:has(#editor.show){grid-template-columns:minmax(0,1fr) minmax(260px,38%);grid-template-rows:minmax(0,1fr)}
+      #viewDiv{grid-column:1;grid-row:1}
+      #panel,#panel:has(#editor.show),#panel.mobile-expanded{grid-column:2;grid-row:1;height:100%;max-height:none;border-top:0;border-left:2px solid var(--accent)}
+    }
+  }
 </style>
 </head>
 <body>
@@ -265,13 +327,17 @@
       <div class="layer" id="layerName">Loading…</div>
     </div>
 
-    <div class="body">
+    <div class="mobile-sheet-bar">
+      <div class="mobile-sheet-title">Evacuation Zone Editor<small id="mobileSheetSubtitle">La Plata County OEM</small></div>
+      <button type="button" class="btn" id="mobileSheetToggle" aria-controls="panelBody" aria-expanded="false">More tools ▴</button>
+    </div>
+    <div class="body" id="panelBody">
       <div id="layerPickWrap" style="display:none; margin-bottom:16px;">
         <div class="section-label">Layer to edit</div>
         <select id="layerPick" aria-label="Layer to edit"></select>
       </div>
 
-      <div class="field">
+      <div class="field" id="zoneFilterField">
         <label for="zoneVisibilityFilter">Show zones on map</label>
         <select id="zoneVisibilityFilter">
           <option value="all" selected>All zones</option>
@@ -281,7 +347,7 @@
         <div class="fhint" id="zoneFilterHint">Filters the map only. Does not change zone visibility settings.</div>
       </div>
 
-      <div class="section-label">Add a zone</div>
+      <div class="section-label add-zone-label">Add a zone</div>
       <div class="tools">
         <button class="tool" id="tPolygon" aria-pressed="false">
           <span class="k">▱</span> Draw polygon
@@ -302,7 +368,7 @@
       </div>
 
       <p class="hint" id="hint">Pick a tool, or click an existing zone to edit it.</p>
-      <label class="hint" style="display:flex;gap:8px;align-items:flex-start;">
+      <label class="hint trim-overlaps" style="display:flex;gap:8px;align-items:flex-start;">
         <input type="checkbox" id="trimOverlaps" style="width:auto;flex:0 0 auto;margin-top:3px;" />
         Remove overlap from other zones in the same incident and layer on Save
       </label>
@@ -313,6 +379,7 @@
         <div id="mergeSelection" class="hint" style="display:none;"></div>
         <div class="actions">
           <button class="btn primary" id="saveBtn">Save</button>
+          <button class="btn primary" type="button" id="mobileFinishBtn" hidden>Finish drawing</button>
           <button class="btn" id="splitBtn">Split with line</button>
           <button class="btn" id="carveBtn">Carve new zone</button>
           <button class="btn" id="eraseBtn">Erase area</button>
@@ -457,6 +524,29 @@ require([
   const radiusRow = $("radiusRow"), radiusVal = $("radiusVal"), radiusUnit = $("radiusUnit");
   const deleteBtn = $("deleteBtn"), saveBtn = $("saveBtn");
 
+  // ---- mobile sheet ----
+  const mobileQuery = window.matchMedia("(max-width:720px), (max-width:940px) and (max-height:540px) and (pointer:coarse)");
+  const mobilePanel = $("panel"), mobileToggle = $("mobileSheetToggle"), mobileFinish = $("mobileFinishBtn");
+  function setMobileSheet(expanded){
+    mobilePanel.classList.toggle("mobile-expanded", expanded);
+    mobileToggle.setAttribute("aria-expanded", String(expanded));
+    refreshMobileSheet();
+    if (expanded) $("panelBody").scrollTop = 0;
+  }
+  function refreshMobileSheet(){
+    const editing = editor.classList.contains("show");
+    const expanded = mobilePanel.classList.contains("mobile-expanded");
+    mobileToggle.textContent = expanded ? "More map ▾" : editing ? "Review / tools ▴" : "More tools ▴";
+    const filter = $("zoneVisibilityFilter").value;
+    const layerTitle = $("layerName").textContent || "La Plata County OEM";
+    $("mobileSheetSubtitle").textContent = editing ? $("editorTitle").textContent : `${layerTitle} · ${filter === "active" ? "Active only" : filter === "inactive" ? "Inactive only" : "All zones"}`;
+  }
+  mobileToggle.onclick = () => setMobileSheet(!mobilePanel.classList.contains("mobile-expanded"));
+  mobileFinish.onclick = () => {
+    if (!saving && !mobileFinish.hidden && sketchVM?.state === "active") sketchVM.complete();
+  };
+  if (mobileQuery.addEventListener) mobileQuery.addEventListener("change", () => setMobileSheet(false));
+
   // ---- collapsible workflow ----
   const flowToggle = $("flowToggle");
   if (flowToggle) flowToggle.onclick = () => {
@@ -593,6 +683,7 @@ require([
       layerView = lv;baseViewFilter = lv.filter?.clone() || null;applyZoneVisibilityFilter();
     }).catch(() => {});
     $("layerName").textContent = layer.title || "Evac Zones";
+    refreshMobileSheet();
     $("status").innerHTML = `Editing <b>${layer.title || "layer"}</b>`;
     loadIncidentValues();
     resetAll();
@@ -660,7 +751,11 @@ require([
       if (e.state === "complete" && ["split", "carve", "erase"].includes(mode) && partitionDrawing)
         onSketchComplete(partitionDrawing);
     });
-    sketchVM.on("create", e => { if (e.state === "complete") onSketchComplete(e.graphic); });
+    sketchVM.on("create", e => {
+      const drawsMultipleVertices = ["split","carve","erase"].includes(mode) || (mode === "add" && tPolygon.getAttribute("aria-pressed") === "true");
+      mobileFinish.hidden = !["start","active"].includes(e.state) || !drawsMultipleVertices;
+      if (e.state === "complete") onSketchComplete(e.graphic);
+    });
     sketchVM.on(["create", "update", "undo", "redo"], () => {
       $("undoBtn").disabled = !sketchVM.canUndo();
       $("redoBtn").disabled = !sketchVM.canRedo();
@@ -716,12 +811,13 @@ require([
   function fail(err){
     toast("Load failed: " + (err.message || err), "err");
     $("layerName").textContent = "Failed to load";
+    refreshMobileSheet();
     $("status").textContent = "Error";
   }
 
   // ---- tools ----
   function wireTools(){
-    $("zoneVisibilityFilter").onchange = applyZoneVisibilityFilter;
+    $("zoneVisibilityFilter").onchange = () => { applyZoneVisibilityFilter(); refreshMobileSheet(); };
     tPolygon.onclick = () => toggleTool("polygon");
     tPoint.onclick   = () => toggleTool("point");
     $("cancelBtn").onclick = resetAll;
@@ -751,8 +847,9 @@ require([
     openForm(null, "New zone");       // show attributes immediately
     saveBtn.disabled = true;          // can't save until a shape exists
     $("hint").textContent = kind === "polygon"
-      ? "Fill attributes, then click to add vertices (double-click to finish)."
-      : "Fill attributes, then click once to drop the center point.";
+      ? (mobileQuery.matches ? "Tap map to add vertices, then Finish drawing. Open Review / tools to enter attributes." : "Fill attributes, then click to add vertices (double-click to finish).")
+      : (mobileQuery.matches ? "Set the radius and tap the map to place the center point." : "Fill attributes, then click once to drop the center point.");
+    if (mobileQuery.matches) setMobileSheet(false);
   }
 
   // ---- new geometry finished ----
@@ -787,6 +884,7 @@ require([
         }
         saveBtn.disabled = false;
         $("editDrawingBtn").style.display = "";
+        if (mobileQuery.matches) setMobileSheet(true);
       } catch(err){
         sketchLayer.removeAll();
         selected = null;
@@ -812,6 +910,7 @@ require([
       saveBtn.disabled = false;
       sketchVM.update(selected, { tool: "reshape" });
       vertexHint();
+      if (mobileQuery.matches) setMobileSheet(true);
     }
     // reshape completes via Save, not here
   }
@@ -858,6 +957,7 @@ require([
         if (layerView) highlightHandle = layerView.highlight(oid);
         originalFeature = full.clone();
         beginVertexEditing();
+        if (mobileQuery.matches) setMobileSheet(true);
       })
       .catch(err => toast("Couldn't load that zone: " + (err.message || err), "err"));
   }
@@ -1052,6 +1152,7 @@ require([
     $("editDrawingBtn").style.display = "none";
     deleteBtn.style.display  = isNew ? "none" : "";
     editor.classList.add("show");
+    refreshMobileSheet();
   }
 
   // Field-specific overrides, matched against name OR alias.
@@ -1179,11 +1280,17 @@ require([
       ? "Draw a line across the zone (start and end outside). Double-click to finish; Undo corrects drawing mistakes."
       : kind === "erase" ? "Draw a polygon over the area to remove from the selected zone. It may extend outside the zone. Double-click to preview, then Save. No new zone is created."
       : "Draw a new zone overlapping the original; it may extend outside it. Double-click to finish. The full new shape is kept and only the shared area is removed from the original on Save.";
+    if (mobileQuery.matches) $("hint").textContent = kind === "split"
+      ? "Tap a line across the zone, starting and ending outside it. Tap Finish drawing to preview."
+      : kind === "erase" ? "Tap around the area to erase, then Finish drawing to preview. No new zone is created."
+      : "Tap around the new zone, overlapping the original, then Finish drawing to preview.";
     sketchVM.create(kind === "split" ? "polyline" : "polygon");
+    if (mobileQuery.matches) setMobileSheet(false);
   }
 
   function editVertices(){
     if (saving) return;
+    if (mobileQuery.matches) setMobileSheet(false);
     if (["split", "carve", "erase"].includes(mode)){
       if (!partitionDrawing) return;
       sketchLayer.removeAll();
@@ -1194,7 +1301,7 @@ require([
     } else if (selected) {
       sketchVM.update(selected, { tool: "reshape" });
     } else return;
-    $("hint").textContent = "Drag a vertex to move it. Right-click a vertex to delete it; drag a midpoint to add one. Undo / Redo apply during this edit. Click off the shape to finish, then Save.";
+    $("hint").textContent = mobileQuery.matches ? "Drag vertices or midpoints to adjust the drawing. Tap outside the shape to finish, then open Review / tools to save." : "Drag a vertex to move it. Right-click a vertex to delete it; drag a midpoint to add one. Undo / Redo apply during this edit. Click off the shape to finish, then Save.";
   }
 
   function zoneLabel(feature){
@@ -1225,6 +1332,7 @@ require([
     [deleteBtn, $("splitBtn"), $("carveBtn"), $("eraseBtn"), $("mergeBtn"), $("editDrawingBtn"), $("undoBtn"), $("redoBtn")].forEach(b => b.style.display = "none");
     $("editorTitle").textContent = "Merged zone attributes";
     updateMergePreview();
+    if (mobileQuery.matches) setMobileSheet(false);
   }
 
   async function addMergeZone(graphic){
@@ -1477,12 +1585,15 @@ require([
   }
 
   function vertexHint(){
-    $("hint").textContent = "Edit attributes and vertices directly. Drag a vertex to move it; right-click to delete it. Drag a midpoint to add one. Click the shape to resume handles if needed. Undo / Redo correct the current sketch; Save applies changes, Cancel discards them.";
+    $("hint").textContent = mobileQuery.matches
+      ? "Drag a vertex to reshape; drag a midpoint to add one. Use More map for space and Review / tools for attributes and Save."
+      : "Edit attributes and vertices directly. Drag a vertex to move it; right-click to delete it. Drag a midpoint to add one. Click the shape to resume handles if needed. Undo / Redo correct the current sketch; Save applies changes, Cancel discards them.";
   }
 
   // ---- reset ----
   function resetEditorOnly(){
     editor.classList.remove("show");
+    refreshMobileSheet();
   }
   function resetAll(){
     if (saving) return;
@@ -1505,6 +1616,8 @@ require([
     tPoint.setAttribute("aria-pressed","false");
     radiusRow.classList.remove("show");
     resetEditorOnly();
+    mobileFinish.hidden = true;
+    setMobileSheet(false);
     $("hint").textContent = "Pick a tool, or click an existing zone to edit it.";
   }
 
