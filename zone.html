@@ -5,7 +5,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
 <title>Evac Zone Editor</title>
 <link rel="icon" type="image/x-icon" href="favicon.ico?v=20261111-county74" />
 
@@ -247,13 +247,14 @@
     .flow:not(.collapsed){top:40px}
   }
   /* Phone and small touch-screen workspace: map first, controls in a collapsible sheet. */
-  .mobile-sheet-bar, #mobileFinishBtn { display:none; }
+  .mobile-sheet-bar, #mobileFinishBtn, #mobileEditorTabs { display:none; }
   @media (max-width:720px), (max-width:940px) and (max-height:540px) and (pointer:coarse) {
     #app{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;padding-top:env(safe-area-inset-top,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
     #app:has(#editor.show){grid-template-rows:minmax(0,1fr) auto}
     #viewDiv{grid-row:1;grid-column:1}
     #panel,#panel:has(#editor.show){grid-row:2;grid-column:1;max-height:44dvh;border-top:2px solid var(--accent);border-right:0;border-bottom:0;padding-bottom:env(safe-area-inset-bottom,0px)}
     #panel.mobile-expanded{height: min(62dvh,580px);max-height:62dvh}
+    #panel.mobile-expanded:has(#editor.show){height:min(86dvh,850px);max-height:86dvh}
     #panel>.head,#panel>.status{display:none}
     .mobile-sheet-bar{display:flex;align-items:center;gap:8px;padding:6px 10px;flex:none;background:var(--panel);border-bottom:1px solid var(--line)}
     .mobile-sheet-title{flex:1;min-width:0;font-size:13px;font-weight:700;line-height:1.2}
@@ -280,7 +281,7 @@
     .status-opts{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
     .status-opt{font-size:12px;min-height:48px;line-height:1.15;flex-direction:row;flex-wrap:wrap;padding:6px}
     .incident-row .icon-btn{width:44px}
-    .actions{position:sticky;bottom:0;background:var(--panel);border-top:1px solid var(--line);padding:7px 0 0;margin-top:8px;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;z-index:2}
+    .actions{position:static;background:var(--panel);border-top:1px solid var(--line);padding:7px 0 0;margin-top:8px;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
     .actions .btn{min-height:44px;margin:0}
     #saveBtn{grid-column:span 2}
     #mobileFinishBtn:not([hidden]){display:block}
@@ -295,6 +296,34 @@
     #panel:not(.mobile-expanded) .actions{position:static;grid-template-columns:repeat(4,minmax(0,1fr));border-top:0;margin-top:0;padding-top:0}
     #panel:not(.mobile-expanded) .actions>.btn:not(#mobileFinishBtn):not(#undoBtn):not(#redoBtn):not(#cancelBtn){display:none!important}
     #panel:not(.mobile-expanded) #editor{margin-bottom:0}
+
+    /* Review mode: a dedicated scroll region between tabs and a non-overlapping action footer. */
+    #panel.mobile-expanded:has(#editor.show)>.body{display:flex;flex-direction:column;overflow:hidden;gap:6px;padding:8px 12px}
+    #panel.mobile-expanded:has(#editor.show)>.body>*{margin-bottom:0}
+    #panel.mobile-expanded #hint{max-height:3.6em;overflow:auto;flex:none}
+    #panel.mobile-expanded:has(#editor.show) .radius-row.show{flex:none}
+    #panel.mobile-expanded .trim-overlaps{font-size:12px;line-height:1.3;flex:none}
+    #panel.mobile-expanded #editor.show{display:flex;flex:1 1 0;flex-direction:column;min-height:0;gap:8px;overflow:hidden}
+    #panel.mobile-expanded #editorTitle{display:none}
+    #panel.mobile-expanded #mobileEditorTabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;flex:none}
+    #mobileEditorTabs .btn{font-size:14px;min-height:44px}
+    #mobileEditorTabs .btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:white}
+    #panel.mobile-expanded #fields{display:grid;flex:1 1 0;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;align-content:start;padding:4px 4px 14px;gap:14px;scroll-padding-bottom:12px}
+    #panel.mobile-expanded #fields .field label{font-size:13px;margin-bottom:5px;color:var(--ink)}
+    #panel.mobile-expanded #fields .fhint{font-size:12px;line-height:1.35}
+    #panel.mobile-expanded #fields input:not([type="hidden"]),#panel.mobile-expanded #fields select,#panel.mobile-expanded #fields textarea{min-height:48px;padding:8px 10px;font-size:16px}
+    #panel.mobile-expanded #fields textarea{min-height:90px;max-height:none}
+    #panel.mobile-expanded #fields .status-opt{min-height:52px;font-size:13px}
+    #panel.mobile-expanded #mergeSelection{flex:0 1 auto;max-height:90px;overflow:auto}
+    #panel.mobile-expanded .actions{flex:none;position:static;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0;padding-top:8px;gap:8px}
+    #panel.mobile-expanded .actions .btn{min-height:48px;font-size:14px;line-height:1.2}
+    #panel.mobile-expanded #saveBtn{grid-column:auto}
+    #panel.mobile-expanded:not(.mobile-geometry) .actions>.btn:not(#saveBtn):not(#cancelBtn){display:none!important}
+    #panel.mobile-expanded.mobile-geometry #fields{display:none}
+    #panel.mobile-expanded.mobile-geometry .actions{flex:1 1 0;min-height:0;overflow:auto;align-content:start;border-top:0;padding-top:0}
+    #panel.mobile-expanded.mobile-geometry #saveBtn,#panel.mobile-expanded.mobile-geometry #cancelBtn{order:1}
+    #panel.mobile-expanded.mobile-geometry #deleteBtn{order:2;grid-column:1 / -1}
+    
     .flow:not(.collapsed){position:static;inset:auto;overflow:visible}
     .flow:not(.collapsed) .flow-toggle{position:static}
     #toast{top:max(10px,env(safe-area-inset-top,0px));bottom:auto;width:max-content;max-width:calc(100% - 24px);pointer-events:none;transform:translateX(-50%) translateY(-12px)}
@@ -305,7 +334,8 @@
     @media (min-width:721px) and (max-height:540px) {
       #app,#app:has(#editor.show){grid-template-columns:minmax(0,1fr) minmax(260px,38%);grid-template-rows:minmax(0,1fr)}
       #viewDiv{grid-column:1;grid-row:1}
-      #panel,#panel:has(#editor.show),#panel.mobile-expanded{grid-column:2;grid-row:1;height:100%;max-height:none;border-top:0;border-left:2px solid var(--accent)}
+      #panel,#panel:has(#editor.show),#panel.mobile-expanded,#panel.mobile-expanded:has(#editor.show){grid-column:2;grid-row:1;height:100%;max-height:none;border-top:0;border-left:2px solid var(--accent)}
+      #app:has(#panel.mobile-expanded #editor.show){grid-template-columns:minmax(0,1fr) minmax(300px,50%)}
     }
   }
 </style>
@@ -375,9 +405,13 @@
 
       <div id="editor">
         <div class="section-label" id="editorTitle" style="margin-top:18px;">Zone attributes</div>
+        <div id="mobileEditorTabs" role="group" aria-label="Editor view">
+          <button class="btn" type="button" id="mobileAttributesTab" aria-pressed="true" aria-controls="fields">Attributes</button>
+          <button class="btn" type="button" id="mobileGeometryTab" aria-pressed="false" aria-controls="editorActions">Map tools</button>
+        </div>
         <div id="fields"></div>
         <div id="mergeSelection" class="hint" style="display:none;"></div>
-        <div class="actions">
+        <div class="actions" id="editorActions">
           <button class="btn primary" id="saveBtn">Save</button>
           <button class="btn primary" type="button" id="mobileFinishBtn" hidden>Finish drawing</button>
           <button class="btn" id="splitBtn">Split with line</button>
@@ -527,7 +561,15 @@ require([
   // ---- mobile sheet ----
   const mobileQuery = window.matchMedia("(max-width:720px), (max-width:940px) and (max-height:540px) and (pointer:coarse)");
   const mobilePanel = $("panel"), mobileToggle = $("mobileSheetToggle"), mobileFinish = $("mobileFinishBtn");
+  function setMobileEditorTab(geometry){
+    mobilePanel.classList.toggle("mobile-geometry", geometry);
+    $("mobileAttributesTab").setAttribute("aria-pressed", String(!geometry));
+    $("mobileGeometryTab").setAttribute("aria-pressed", String(geometry));
+  }
+  $("mobileAttributesTab").onclick = () => setMobileEditorTab(false);
+  $("mobileGeometryTab").onclick = () => setMobileEditorTab(true);
   function setMobileSheet(expanded){
+    setMobileEditorTab(false);
     mobilePanel.classList.toggle("mobile-expanded", expanded);
     mobileToggle.setAttribute("aria-expanded", String(expanded));
     refreshMobileSheet();
@@ -536,7 +578,7 @@ require([
   function refreshMobileSheet(){
     const editing = editor.classList.contains("show");
     const expanded = mobilePanel.classList.contains("mobile-expanded");
-    mobileToggle.textContent = expanded ? "More map ▾" : editing ? "Review / tools ▴" : "More tools ▴";
+    mobileToggle.textContent = expanded ? "More map ▾" : editing ? "Edit attributes ▴" : "More tools ▴";
     const filter = $("zoneVisibilityFilter").value;
     const layerTitle = $("layerName").textContent || "La Plata County OEM";
     $("mobileSheetSubtitle").textContent = editing ? $("editorTitle").textContent : `${layerTitle} · ${filter === "active" ? "Active only" : filter === "inactive" ? "Inactive only" : "All zones"}`;
@@ -847,7 +889,7 @@ require([
     openForm(null, "New zone");       // show attributes immediately
     saveBtn.disabled = true;          // can't save until a shape exists
     $("hint").textContent = kind === "polygon"
-      ? (mobileQuery.matches ? "Tap map to add vertices, then Finish drawing. Open Review / tools to enter attributes." : "Fill attributes, then click to add vertices (double-click to finish).")
+      ? (mobileQuery.matches ? "Tap map to add vertices, then Finish drawing. Open Edit attributes to enter attributes." : "Fill attributes, then click to add vertices (double-click to finish).")
       : (mobileQuery.matches ? "Set the radius and tap the map to place the center point." : "Fill attributes, then click once to drop the center point.");
     if (mobileQuery.matches) setMobileSheet(false);
   }
@@ -1301,7 +1343,7 @@ require([
     } else if (selected) {
       sketchVM.update(selected, { tool: "reshape" });
     } else return;
-    $("hint").textContent = mobileQuery.matches ? "Drag vertices or midpoints to adjust the drawing. Tap outside the shape to finish, then open Review / tools to save." : "Drag a vertex to move it. Right-click a vertex to delete it; drag a midpoint to add one. Undo / Redo apply during this edit. Click off the shape to finish, then Save.";
+    $("hint").textContent = mobileQuery.matches ? "Drag vertices or midpoints to adjust the drawing. Tap outside the shape to finish, then open Edit attributes to save." : "Drag a vertex to move it. Right-click a vertex to delete it; drag a midpoint to add one. Undo / Redo apply during this edit. Click off the shape to finish, then Save.";
   }
 
   function zoneLabel(feature){
@@ -1586,7 +1628,7 @@ require([
 
   function vertexHint(){
     $("hint").textContent = mobileQuery.matches
-      ? "Drag a vertex to reshape; drag a midpoint to add one. Use More map for space and Review / tools for attributes and Save."
+      ? "Drag a vertex to reshape; drag a midpoint to add one. Use More map for space and Edit attributes for attributes and Save."
       : "Edit attributes and vertices directly. Drag a vertex to move it; right-click to delete it. Drag a midpoint to add one. Click the shape to resume handles if needed. Undo / Redo correct the current sketch; Save applies changes, Cancel discards them.";
   }
 
